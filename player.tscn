@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://ccedg6w6ktwk4"]
+
+[ext_resource type="Script" uid="uid://csenpgrawd3mp" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://cprk8t3hx54qu" path="res://Mario1/Characters/Mario.png" id="2_hqtel"]
+[ext_resource type="Script" uid="uid://bx4e6brf7fnwo" path="res://camera.gd" id="2_i3pqv"]
+
+[sub_resource type="Animation" id="Animation_i3pqv"]
+resource_name = "walk"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hqtel"]
+_data = {
+&"walk": SubResource("Animation_i3pqv")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
+size = Vector2(14, 17)
+
+[node name="Player" type="CharacterBody2D"]
+position = Vector2(98, 100)
+collision_mask = 2
+floor_block_on_wall = false
+script = ExtResource("1_onrkg")
+gravity = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-14, 66)
+texture = ExtResource("2_hqtel")
+hframes = 26
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_hqtel")
+}
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(162, 88)
+editor_draw_screen = false
+script = ExtResource("2_i3pqv")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-14, 73.5)
+shape = SubResource("RectangleShape2D_i3pqv")
